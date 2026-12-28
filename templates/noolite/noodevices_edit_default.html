@@ -39,14 +39,14 @@
  [#if ID!=""#]
  [#if DEVICE_TYPE=="power" || DEVICE_TYPE=="power_f" || DEVICE_TYPE=="power_dimmer" || DEVICE_TYPE=="power_dimmer_f" || DEVICE_TYPE=="power_rgb"#]
  <br/>
- <a href="?data_source=<#DATA_SOURCE#>&id=<#ID#>&view_mode=<#VIEW_MODE#>&mode=bind" class="btn btn-default">Привязать</a>
- <a href="?data_source=<#DATA_SOURCE#>&id=<#ID#>&view_mode=<#VIEW_MODE#>&mode=unbind" class="btn btn-default">Отвязать</a>
+ <a href="?data_source=<#DATA_SOURCE#>&id=<#ID#>&view_mode=<#VIEW_MODE#>&mode=bind" class="btn btn-default"><#LANG_NOOLITE_BIND#></a>
+ <a href="?data_source=<#DATA_SOURCE#>&id=<#ID#>&view_mode=<#VIEW_MODE#>&mode=unbind" class="btn btn-default"><#LANG_NOOLITE_UNBIND#></a>
  [#endif#]
 
  [#if DEVICE_TYPE=="" && (API_TYPE="linux" || API_TYPE="serial")#]
   [#if START_BINDING!=""#]
   &nbsp;
-  <div class="alert alert-info">Переведите пульт в режим привязки и нажмите на клавишу.</div>
+  <div class="alert alert-info"><#LANG_NOOLITE_BINDING_PROMPT#></div>
   <script type="text/javascript">
    var bindingTimer=0;
    function checkBindingCommand() {
@@ -70,9 +70,9 @@
   </script>
   [#endif START_BINDING#]
  <br/>
- <a href="?data_source=<#DATA_SOURCE#>&id=<#ID#>&view_mode=<#VIEW_MODE#>&mode=start_binding" class="btn btn-default">Начать привязку</a>
- <a href="?data_source=<#DATA_SOURCE#>&id=<#ID#>&view_mode=<#VIEW_MODE#>&mode=stop_binding" class="btn btn-default">Остановить</a>
- <a href="?data_source=<#DATA_SOURCE#>&id=<#ID#>&view_mode=<#VIEW_MODE#>&mode=clear_binding" class="btn btn-default">Очистить</a>
+ <a href="?data_source=<#DATA_SOURCE#>&id=<#ID#>&view_mode=<#VIEW_MODE#>&mode=start_binding" class="btn btn-default"><#LANG_NOOLITE_BINDING_START#></a>
+ <a href="?data_source=<#DATA_SOURCE#>&id=<#ID#>&view_mode=<#VIEW_MODE#>&mode=stop_binding" class="btn btn-default"><#LANG_NOOLITE_BINDING_STOP#></a>
+ <a href="?data_source=<#DATA_SOURCE#>&id=<#ID#>&view_mode=<#VIEW_MODE#>&mode=clear_binding" class="btn btn-default"><#LANG_NOOLITE_BINDING_CLEAR#></a>
  [#endif#]
 
  [#endif ID#]
@@ -87,12 +87,12 @@
  </label>
  <div class="col-lg-4">
   <select name="device_type" class="form-control">
-   <option value="">Датчик/Пульт
-   <option value="power"[#if DEVICE_TYPE=="power"#] selected[#endif#]>Силовой блок (Выключатель)
-   <option value="power_dimmer"[#if DEVICE_TYPE=="power_dimmer"#] selected[#endif#]>Силовой блок (Диммер)
-   <option value="power_rgb"[#if DEVICE_TYPE=="power_rgb"#] selected[#endif#]>Контроллер RGB
-   <option value="power_f"[#if DEVICE_TYPE=="power_f"#] selected[#endif#]>Силовой блок (Выключатель, протокол nooLite-F)
-   <option value="power_dimmer_f"[#if DEVICE_TYPE=="power_dimmer_f"#] selected[#endif#]>Силовой блок (Диммер, протокол nooLite-F)
+   <option value=""><#LANG_NOOLITE_DEVICE_SENSOR_REMOTE#>
+   <option value="power"[#if DEVICE_TYPE=="power"#] selected[#endif#]><#LANG_NOOLITE_DEVICE_POWER#>
+   <option value="power_dimmer"[#if DEVICE_TYPE=="power_dimmer"#] selected[#endif#]><#LANG_NOOLITE_DEVICE_POWER_DIMMER#>
+   <option value="power_rgb"[#if DEVICE_TYPE=="power_rgb"#] selected[#endif#]><#LANG_NOOLITE_DEVICE_POWER_RGB#>
+   <option value="power_f"[#if DEVICE_TYPE=="power_f"#] selected[#endif#]><#LANG_NOOLITE_DEVICE_POWER_F#>
+   <option value="power_dimmer_f"[#if DEVICE_TYPE=="power_dimmer_f"#] selected[#endif#]><#LANG_NOOLITE_DEVICE_POWER_DIMMER_F#>
   </select>
  </div>
 </div>

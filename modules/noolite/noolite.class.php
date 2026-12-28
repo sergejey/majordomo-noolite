@@ -26,6 +26,46 @@ class noolite extends module
     }
 
     /**
+     * Load the module dictionary on demand for API/cron contexts.
+     *
+     * @access private
+     */
+    private function loadLanguage()
+    {
+        static $loaded = false;
+        if ($loaded) {
+            return;
+        }
+        $loaded = true;
+        if (!defined('ROOT')) {
+            return;
+        }
+        $lang = defined('SETTINGS_SITE_LANGUAGE') ? strtolower((string)SETTINGS_SITE_LANGUAGE) : '';
+        if ($lang == 'ua') {
+            $lang = 'uk';
+        }
+        $prefix = ROOT . 'languages/' . $this->name . '_';
+        if ($lang != '' && file_exists($prefix . $lang . '.php')) {
+            include_once($prefix . $lang . '.php');
+        }
+        if (file_exists($prefix . 'default.php')) {
+            include_once($prefix . 'default.php');
+        }
+    }
+
+    /**
+     * Localized module text with English fallback.
+     *
+     * @access public
+     */
+    function t($key, $default = '')
+    {
+        $this->loadLanguage();
+        $name = 'LANG_' . $key;
+        return defined($name) ? constant($name) : $default;
+    }
+
+    /**
      * saveParams
      *
      * Saving module parameters
@@ -278,7 +318,7 @@ class noolite extends module
                 exit;
             }
 
-            DebMes("REQUEST: " . $_SERVER['REQUEST_URI'], 'noolite');
+            DebMes(sprintf($this->t('NOOLITE_LOG_REQUEST', 'Request: %s'), $_SERVER['REQUEST_URI']), 'noolite');
 
             $feedback = 0;
             $value = 0;
@@ -298,7 +338,7 @@ class noolite extends module
                 //if ($this->config['API_IGNORE']) {
                 $device_rec = SQLSelectOne("SELECT ID FROM noodevices WHERE ADDRESS LIKE '" . DBSafe($_GET['did']) . "'");
                 if (!$device_rec['ID']) {
-                    DebMes("Data from unknown device: " . serialize($_GET), 'noolite');
+                    DebMes(sprintf($this->t('NOOLITE_LOG_UNKNOWN_DEVICE', 'Data from unknown device: %s'), serialize($_GET)), 'noolite');
                     $ok = 0;
                 }
                 //}
@@ -363,7 +403,7 @@ class noolite extends module
 
             if ($addr == '') {
                 echo "No address set";
-                DebMes("No address set", 'noolite');
+                DebMes($this->t('NOOLITE_LOG_NO_ADDRESS', 'No address set'), 'noolite');
                 return;
             }
 
@@ -449,7 +489,7 @@ class noolite extends module
                         $value2 = floor($d3 * 100 / 256);
                     }
                 } else {
-                    DebMes("Incorrect status command for device type " . $rec['DEVICE_TYPE'], 'noolite');
+                    DebMes(sprintf($this->t('NOOLITE_LOG_BAD_STATUS', 'Incorrect status command for device type %s'), $rec['DEVICE_TYPE']), 'noolite');
                     return;
                 }
             }
@@ -632,7 +672,7 @@ class noolite extends module
             } elseif (file_exists("c:/Program Files (x86)/nooLite/nooLite.exe")) {
                 $cmdline = '"c:/Program Files (x86)/nooLite/nooLite.exe" -api ' . $api_command;
             } else {
-                DebMes("Noolite App not found", 'noolite');
+                DebMes($this->t('NOOLITE_LOG_APP_NOT_FOUND', 'Noolite App not found'), 'noolite');
             }
         } elseif ($this->config['API_TYPE'] == 'windows_one') {
             if (file_exists("c:/Program Files/nooLite ONE/nooLite_ONE.exe")) {
@@ -640,16 +680,16 @@ class noolite extends module
             } elseif (file_exists("c:/Program Files (x86)/nooLite ONE/nooLite_ONE.exe")) {
                 $cmdline = '"c:/Program Files (x86)/nooLite ONE/nooLite_ONE.exe" api ' . $api_command;
             } else {
-                DebMes("Noolite App not found", 'noolite');
+                DebMes($this->t('NOOLITE_LOG_APP_NOT_FOUND', 'Noolite App not found'), 'noolite');
             }
 
         } elseif ($this->config['API_TYPE'] == 'http' && $this->config['API_URL']) {
             $url = $this->config['API_URL'] . ($api_command);
-            DebMes("Sending noo api request: " . $url, 'noolite');
+            DebMes(sprintf($this->t('NOOLITE_LOG_API_REQUEST', 'Sending noo api request: %s'), $url), 'noolite');
             getURL($url, 0);
         } elseif ($this->config['API_TYPE'] == 'pr1132' && $this->config['API_GATE']) {
             $url = 'http://' . $this->config['API_GATE'] . '/api.htm?' . ($api_command);
-            DebMes("Sending noo api request: " . $url, 'noolite');
+            DebMes(sprintf($this->t('NOOLITE_LOG_API_REQUEST', 'Sending noo api request: %s'), $url), 'noolite');
             getURL($url, 0);
         } elseif ($this->config['API_TYPE'] == 'serial') {
             addToOperationsQueue('noolite_queue', 'command', $api_command);
@@ -671,12 +711,12 @@ class noolite extends module
             $latest_command_sent = (int)getGlobal('ThisComputer.LatestNooliteCommand');
             $diff = $latest_command_sent - time();
             if ($diff < 0) {
-                DebMes("Noolite instant cmd: " . $cmdline, 'noolite');
+                DebMes(sprintf($this->t('NOOLITE_LOG_INSTANT_CMD', 'Noolite instant cmd: %s'), $cmdline), 'noolite');
                 setGlobal('ThisComputer.LatestNooliteCommand', time(), 0, $this->name);
                 exec($cmdline);
             } else {
                 $diff = $diff + 1;
-                DebMes("Noolite delayed (" . ($diff) . ") cmd: " . $cmdline, 'noolite');
+                DebMes(sprintf($this->t('NOOLITE_LOG_DELAYED_CMD', 'Noolite delayed (%d) cmd: %s'), $diff, $cmdline), 'noolite');
                 setGlobal('ThisComputer.LatestNooliteCommand', time() + $diff, 0, $this->name);
                 setTimeOut('noocommand' . md5($cmdline), 'exec(\'' . $cmdline . '\');', $diff);
             }

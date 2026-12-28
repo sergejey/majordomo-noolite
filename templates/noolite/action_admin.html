@@ -14,7 +14,7 @@
 
 <div class="form-group">
  <label class="control-label">
- Notification setting:
+ <#LANG_NOOLITE_SETTING_NOTIFICATION#>
  </label>
  <div class="controls">
   [#if API_TYPE="" || API_TYPE="windows"#]
@@ -33,22 +33,22 @@ timeout = 250</pre>
 
 <div class="form-group">
  <label class="control-label"[#if ERR_API_TYPE#] style="color:red;font-weight:bold"[#endif#]>
- API Type:
+ <#LANG_NOOLITE_API_TYPE#>
  </label>
  <div class="controls">
- <input type="radio" name="api_type" value="windows"[#if API_TYPE="" || API_TYPE="windows"#] checked[#endif#]> Windows App (nooLite Receiver / Control apps)
+ <input type="radio" name="api_type" value="windows"[#if API_TYPE="" || API_TYPE="windows"#] checked[#endif#]> <#LANG_NOOLITE_API_WINDOWS_APP#>
      <br/>
-     <input type="radio" name="api_type" value="windows_one"[#if API_TYPE="windows_one"#] checked[#endif#]> Windows App (nooLite One)
+     <input type="radio" name="api_type" value="windows_one"[#if API_TYPE="windows_one"#] checked[#endif#]> <#LANG_NOOLITE_API_WINDOWS_ONE#>
      <br/>
- <input type="radio" name="api_type" value="linux"[#if API_TYPE="linux"#] checked[#endif#]> Linux App
+ <input type="radio" name="api_type" value="linux"[#if API_TYPE="linux"#] checked[#endif#]> <#LANG_NOOLITE_API_LINUX_APP#>
      <br/>
-     <input type="radio" name="api_type" value="pr1132"[#if API_TYPE="pr1132"#] checked[#endif#]> Ethernet gate (PR1132)
+     <input type="radio" name="api_type" value="pr1132"[#if API_TYPE="pr1132"#] checked[#endif#]> <#LANG_NOOLITE_API_ETHERNET_GATE#>
      IP: <input type="text" name="api_gate" value="[#API_GATE#]">
      <br/>
- <input type="radio" name="api_type" value="http"[#if API_TYPE="http"#] checked[#endif#]> HTTP-gate url:
+ <input type="radio" name="api_type" value="http"[#if API_TYPE="http"#] checked[#endif#]> <#LANG_NOOLITE_API_HTTP_GATE_URL#>
      <input type="text" name="api_url" value="[#API_URL#]">
      <br/>
-  <input type="radio" name="api_type" value="serial"[#if API_TYPE="serial"#] checked[#endif#]> Serial port:
+  <input type="radio" name="api_type" value="serial"[#if API_TYPE="serial"#] checked[#endif#]> <#LANG_NOOLITE_API_SERIAL_PORT#>
      <input type="text" name="api_port" value="[#API_PORT#][#if API_PORT=""#]/dev/ttyUSB0[#endif#]">
      <br/>
  </div>
@@ -70,7 +70,7 @@ timeout = 250</pre>
   &nbsp;
  </label>
  <div class="controls">
- <input type="checkbox" name="api_binding" value="1"[#if API_BINDING="1"#] checked[#endif#]> Auto-binding mode (http-gate)
+ <input type="checkbox" name="api_binding" value="1"[#if API_BINDING="1"#] checked[#endif#]> <#LANG_NOOLITE_API_BINDING_MODE#>
  </div>
 </div>
 
@@ -79,7 +79,7 @@ timeout = 250</pre>
             &nbsp;
         </label>
         <div class="controls">
-            <input type="checkbox" name="api_resend_power" value="1"[#if API_RESEND_POWER="1"#] checked[#endif#]> Auto-resend power signal every hour
+            <input type="checkbox" name="api_resend_power" value="1"[#if API_RESEND_POWER="1"#] checked[#endif#]> <#LANG_NOOLITE_API_RESEND_POWER#>
         </div>
     </div>
 

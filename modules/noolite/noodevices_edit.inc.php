@@ -21,7 +21,7 @@ if ($this->mode == 'autobind' && (int)$rec['SCENARIO_ADDRESS']) {
     $original = SQLSelectOne("SELECT * FROM noodevices WHERE ID='" . (int)$bind_id . "'");
     $original_ch = preg_replace('/\D/', '', $original['ADDRESS']);
     if ($original_ch) {
-        $msg = "Auto-binding to " . (int)$rec['SCENARIO_ADDRESS'] . " originally binded to $original_ch";
+        $msg = sprintf($this->t('NOOLITE_MSG_AUTOBIND', 'Auto-binding to %d (originally bound to %s)'), (int)$rec['SCENARIO_ADDRESS'], $original_ch);
         //1. Send bind from Original Channel
         if ($this->config['API_TYPE'] == '' || $this->config['API_TYPE'] == 'windows') {
             $api_command = '-bind_' . $original_ch;
@@ -51,7 +51,7 @@ if ($this->mode == 'autobind' && (int)$rec['SCENARIO_ADDRESS']) {
 }
 
 if ($this->mode == 'start_binding' && $ch != '') {
-    $out['MESSAGE'] = 'Включен режим привязки для канала #' . $ch;
+    $out['MESSAGE'] = sprintf($this->t('NOOLITE_MSG_BINDING_STARTED', 'Binding mode enabled for channel #%s'), $ch);
     if ($this->config['API_TYPE'] == 'linux') {
         $api_command = 'bind ' . $ch;
         safe_exec('php ' . DIR_MODULES . 'noolite/socket.php ' . $api_command);
@@ -70,7 +70,7 @@ if ($this->mode == 'start_binding' && $ch != '') {
 }
 
 if ($this->mode == 'stop_binding' && $ch != '') {
-    $out['MESSAGE'] = 'Остановлен режим привязки для кнаала #' . $ch;
+    $out['MESSAGE'] = sprintf($this->t('NOOLITE_MSG_BINDING_STOPPED', 'Binding mode stopped for channel #%s'), $ch);
     if ($this->config['API_TYPE'] == 'linux') {
         $api_command = 'stop ' . $ch;
         safe_exec('php ' . DIR_MODULES . 'noolite/socket.php ' . $api_command);
@@ -86,7 +86,7 @@ if ($this->mode == 'stop_binding' && $ch != '') {
 }
 
 if ($this->mode == 'clear_binding' && $ch != '') {
-    $out['MESSAGE'] = 'Режим очистки привязки на канале #' . $ch;
+    $out['MESSAGE'] = sprintf($this->t('NOOLITE_MSG_BINDING_CLEARED', 'Binding clear mode for channel #%s'), $ch);
     if ($this->config['API_TYPE'] == 'linux') {
         $api_command = 'stop ' . $ch;
         safe_exec('php ' . DIR_MODULES . 'noolite/socket.php ' . $api_command);
@@ -103,7 +103,7 @@ if ($this->mode == 'clear_binding' && $ch != '') {
 
 
 if ($this->mode == 'bind' && $ch != '') {
-    $out['MESSAGE'] = 'Отправлена команда привязки для канала #' . $ch;
+    $out['MESSAGE'] = sprintf($this->t('NOOLITE_MSG_BIND_SENT', 'Bind command sent for channel #%s'), $ch);
 
     if ($this->config['API_TYPE'] == '' || $this->config['API_TYPE'] == 'windows') {
         $api_command = '-bind_' . $ch;
@@ -131,7 +131,7 @@ if ($this->mode == 'bind' && $ch != '') {
 }
 
 if ($this->mode == 'unbind' && $ch != '') {
-    $out['MESSAGE'] = 'Отправлена команда снятия привязки для канала #' . $ch;
+    $out['MESSAGE'] = sprintf($this->t('NOOLITE_MSG_UNBIND_SENT', 'Unbind command sent for channel #%s'), $ch);
 
     if ($this->config['API_TYPE'] == '' || $this->config['API_TYPE'] == 'windows') {
         $api_command = '-unbind_' . $ch;

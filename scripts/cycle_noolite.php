@@ -16,11 +16,11 @@ include_once("./load_settings.php");
 
 
 include_once(DIR_MODULES . 'noolite/noolite.class.php');
-echo date("H:i:s") . " running " . basename(__FILE__) . "\n";
 
 $errors=0;
 $noo = new noolite();
 $noo->getConfig();
+echo date("H:i:s") . ' ' . sprintf($noo->t('NOOLITE_LOG_RUNNING', 'running %s'), basename(__FILE__)) . "\n";
 
 if ($noo->config['API_TYPE'] == 'serial') {
 
@@ -30,12 +30,12 @@ if ($noo->config['API_TYPE'] == 'serial') {
     }
     $device_speed = 9600;
     $init_str = 'stty -F ' . $device_path . ' cs8 ' . $device_speed . ' -icrnl -ixon -ixoff -opost -isig -icanon -echo';
-    DebMes("Init string: ".$init_str,'noolite');
-    echo date('Y-m-d H:i:s') . " Init string: " . $init_str . "\n";
+    DebMes(sprintf($noo->t('NOOLITE_LOG_INIT_STRING', 'Init string: %s'), $init_str), 'noolite');
+    echo date('Y-m-d H:i:s') . ' ' . sprintf($noo->t('NOOLITE_LOG_INIT_STRING', 'Init string: %s'), $init_str) . "\n";
     exec($init_str);
 
-    echo date('Y-m-d H:i:s') . " Opening port " . $device_path . "\n";
-    DebMes("Opening port " . $device_path,'noolite');
+    echo date('Y-m-d H:i:s') . ' ' . sprintf($noo->t('NOOLITE_LOG_OPENING_PORT', 'Opening port %s'), $device_path) . "\n";
+    DebMes(sprintf($noo->t('NOOLITE_LOG_OPENING_PORT', 'Opening port %s'), $device_path), 'noolite');
     $fp = fopen($device_path, "w+");
 
     $buffer = '';
@@ -73,7 +73,7 @@ if ($noo->config['API_TYPE'] == 'serial') {
             } elseif ($ch == 'ae') {
                 $errors=0;
                 $line = $in . $ch;
-                echo date('H:i:s') . " In: [" . $line . "];\n";
+                echo date('H:i:s') . ' ' . sprintf($noo->t('NOOLITE_LOG_IN', 'In: %s'), '[' . $line . ']') . ";\n";
                 $data = HexStringToArray($line);
                 $readInProgress = 0;
                 $url = BASE_URL . '/ajax/noolite.html?serial=1';
@@ -89,8 +89,8 @@ if ($noo->config['API_TYPE'] == 'serial') {
                 $url .= '&d3=' . $data[10];
                 $url .= '&id=' . binaryToString(makePayload(array($data[11], $data[12], $data[13], $data[14])));
                 $url .= '&crc=' . $data[15];
-                echo date('Y-m-d H:i:s') . " URL: $url\n";
-                DebMes("IN: $line", 'noolite');
+                echo date('Y-m-d H:i:s') . ' ' . sprintf($noo->t('NOOLITE_LOG_URL', 'URL: %s'), $url) . "\n";
+                DebMes(sprintf($noo->t('NOOLITE_LOG_IN', 'In: %s'), $line), 'noolite');
                 $res = get_headers($url);
                 $sequenceStart = false;
             } else {
@@ -138,7 +138,7 @@ if ($noo->config['API_TYPE'] == 'serial') {
                     if (!$queue[$i]) {
                         continue;
                     }
-                    echo date('Y-m-d H:i:s') . " Sending: " . $queue[$i] . "\n";
+                    echo date('Y-m-d H:i:s') . ' ' . sprintf($noo->t('NOOLITE_LOG_SENDING', 'Sending: %s'), $queue[$i]) . "\n";
                     //DebMes("OUT: " . $queue[$i], 'noolite');
                     $tmp = explode(' ', $queue[$i]);
                     $total = count($tmp);
@@ -165,17 +165,17 @@ if ($noo->config['API_TYPE'] == 'serial') {
                     $in .= dechex($low_byte);
                     $in .= dechex(172);
                     $in2send = str_replace(' ','',$in);
-                    echo date('Y-m-d H:i:s') . " Sending (hex): " . $in . " (" . (int)(strlen($in2send) / 2) . ")\n";
+                    echo date('Y-m-d H:i:s') . ' ' . sprintf($noo->t('NOOLITE_LOG_SENDING_HEX', 'Sending (hex): %s (%d)'), $in, (int)(strlen($in2send) / 2)) . "\n";
                     //DebMes  ("Sending (hex): " . $in . " (" . (int)(strlen($in2send) / 2) . ")",'noolite');
                     $payload = makePayload(HexStringToArray($in2send));
                     $send_status = fwrite($fp, $payload, 17);
                     if (!$send_status) {
-                        DebMes("Sending ERROR",'noolite');
-                        echo date('Y-m-d H:i:s') . " Sending ERROR\n";
+                        DebMes($noo->t('NOOLITE_LOG_SENDING_ERROR', 'Sending ERROR'), 'noolite');
+                        echo date('Y-m-d H:i:s') . ' ' . $noo->t('NOOLITE_LOG_SENDING_ERROR', 'Sending ERROR') . "\n";
                         $errors++;
                     } else {
                         $errors=0;
-                        echo date('Y-m-d H:i:s') . " Sent OK\n";
+                        echo date('Y-m-d H:i:s') . ' ' . $noo->t('NOOLITE_LOG_SENT_OK', 'Sent OK') . "\n";
                     }
                     if ($i > 0) {
                         usleep(20000);
@@ -195,8 +195,8 @@ if ($noo->config['API_TYPE'] == 'serial') {
 
         }
     } else {
-        DebMes("Cannot open port at $device_path",'noolite');
-        echo date('Y-m-d H:i:s') . " Cannot open port at $device_path \n";
+        DebMes(sprintf($noo->t('NOOLITE_LOG_CANNOT_OPEN_PORT', 'Cannot open port at %s'), $device_path), 'noolite');
+        echo date('Y-m-d H:i:s') . ' ' . sprintf($noo->t('NOOLITE_LOG_CANNOT_OPEN_PORT', 'Cannot open port at %s'), $device_path) . " \n";
     }
 
 }
