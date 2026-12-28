@@ -15,7 +15,7 @@
 
 <div class="form-group">
  <label class="col-lg-3 control-label"[#if ERR_SCENARIO_ADDRESS#] style="color:red;font-weight:bold"[#endif#]>
- Канал передатчика для сцены:
+ <#LANG_NOOLITE_SCENE_CHANNEL#>
  (*)
  </label>
  <div class="col-lg-4"><input type="text" class="form-control" name="scenario_address" value="[#SCENARIO_ADDRESS#]" id="scenario_address"></div>
@@ -39,7 +39,7 @@
   <td valign="top">[#LINKED_VALUE#]</td>
   <td valign="top">
    [#if LINKED="1"#]
-   <a href="?data_source=<#DATA_SOURCE#>&id=<#ID#>&view_mode=<#VIEW_MODE#>&tab=<#TAB#>&bind_id=[#ID#]&mode=autobind" class="btn btn-default">Auto-bind</a>
+   <a href="?data_source=<#DATA_SOURCE#>&id=<#ID#>&view_mode=<#VIEW_MODE#>&tab=<#TAB#>&bind_id=[#ID#]&mode=autobind" class="btn btn-default"><#LANG_NOOLITE_AUTOBIND#></a>
    [#else#]
    &nbsp;
    [#endif#]
